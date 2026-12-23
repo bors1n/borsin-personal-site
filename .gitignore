@@ -1,0 +1,16 @@
+.venv/
+__pycache__/
+*.py[cod]
+.mypy_cache/
+.env
+.env.*
+*.sqlite3
+*.sqlite3-*
+/media/
+/staticfiles/
+/backups/
+/drafts/
+/.agents/
+/.oat/
+/.scratch/
+/taste/**/source.*
