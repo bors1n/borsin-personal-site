@@ -1,0 +1,6 @@
+:root{
+ --taste-ground:#fffef6;--taste-ink:#000;--taste-paper:#fff;--taste-pink:#f8c8d8;
+ --taste-blue:#98c5d3;--taste-gold:#fdcf85;--taste-rose:#fbcccc;--taste-green:#2c622c;
+ --taste-sans:pt-mono,monospace;--taste-display:russo-one,sans-serif;--taste-serif:alegreya,serif;
+ --taste-ease:.3s ease;
+}

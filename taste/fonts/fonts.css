@@ -1,0 +1,9 @@
+@font-face{font-family:"geist";src:url(geist-latin-wght-normal.woff2) format("woff2");font-weight:200 800;font-display:swap;}
+@font-face{font-family:"geist-mono";src:url(geist-mono-latin-wght-normal.woff2) format("woff2");font-weight:200 800;font-display:swap;}
+@font-face{font-family:"inter";src:url(inter-latin-wght-normal.woff2) format("woff2");font-weight:200 800;font-display:swap;}
+@font-face{font-family:"manrope";src:url(manrope-latin-wght-normal.woff2) format("woff2");font-weight:200 800;font-display:swap;}
+@font-face{font-family:"manrope";src:url(manrope-cyrillic-wght-normal.woff2) format("woff2");font-weight:200 800;font-display:swap;unicode-range:U+0400-052F;}
+@font-face{font-family:"caveat";src:url(caveat-latin-wght-normal.woff2) format("woff2");font-weight:200 800;font-display:swap;}
+@font-face{font-family:"roboto-slab";src:url(roboto-slab-latin-wght-normal.woff2) format("woff2");font-weight:200 800;font-display:swap;}
+@font-face{font-family:"ibm-plex-mono";src:url(ibm-plex-mono-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap;}
+@font-face{font-family:"ibm-plex-mono";src:url(ibm-plex-mono-cyrillic-400-normal.woff2) format("woff2");font-weight:400;font-display:swap;unicode-range:U+0400-052F;}
