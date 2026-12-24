@@ -1,0 +1,26 @@
+{% extends "admin/change_form.html" %}
+{% load static %}
+{% block extrahead %}
+  {{ block.super }}
+  <link rel="stylesheet" href="{% static 'publications/editor.css' %}">
+  <link rel="stylesheet" href="{% static 'publications/article.css' %}">
+  {% include "publications/enhancements.html" %}
+  <script defer src="{% static 'publications/editor.js' %}"></script>
+{% endblock %}
+{% block after_field_sets %}
+  {{ block.super }}
+  <section id="markdown-editor" data-url="{% url 'admin:publications_render_markdown' %}" hidden>
+    <h2>Предпросмотр Markdown</h2>
+    <p>Показывает изменения в редакторе. Для полного предпросмотра сохраните материал.</p>
+    <details>
+      <summary>Как добавить галерею</summary>
+      <p>Загрузите изображения, затем расположите их ссылки в нужном порядке между строками <code>::: gallery</code> и <code>:::</code>. Текст в квадратных скобках описывает изображение. Текст в кавычках после адреса выводится под ним.</p>
+      <pre>::: gallery
+![Что видно на фото](/адрес-изображения/ "Подпись к фото")
+![Что видно на втором фото](/адрес-второго-изображения/ "Подпись ко второму фото")
+:::</pre>
+    </details>
+    <div id="markdown-result" aria-label="Результат Markdown"></div>
+    <p id="markdown-status" role="status"></p>
+  </section>
+{% endblock %}

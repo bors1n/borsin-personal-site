@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% load publication_markup static %}
+
+{% block title %}{{ publication.title }} — БОРСИН.{% endblock %}
+
+{% block head %}
+  {{ block.super }}
+  <link rel="stylesheet" href="{% static 'publications/article.css' %}">
+  {% include "publications/enhancements.html" %}
+{% endblock %}
+
+{% block content %}
+{% with article=publication.content|article_markup %}
+<article class="publication">
+  {% if is_preview %}<p role="status">Предпросмотр</p>{% endif %}
+  <p>{{ publication.get_section_display }}</p>
+  <h1>{{ publication.title }}</h1>
+  {% if publication.published_at %}
+    <time datetime="{{ publication.published_at|date:'c' }}">{{ publication.published_at|date:'j E Y' }}</time>
+  {% endif %}
+  {% if article.reading_minutes %}<span>{{ article.reading_minutes }} мин чтения</span>{% endif %}
+  <p>{{ publication.description }}</p>
+  {% block publication_cover %}
+    {% if publication.cover %}{% include "publications/cover.html" %}{% endif %}
+  {% endblock %}
+  {% block publication_video %}
+    {% if publication.video_url %}{% include "publications/video.html" %}{% endif %}
+  {% endblock %}
+  {% block publication_body %}
+    {% if article.toc %}
+      <nav class="publication-toc" aria-label="Оглавление">
+        <h2>Оглавление</h2>
+        <ul>
+          {% for heading in article.toc %}<li><a href="#{{ heading.anchor }}">{{ heading.title }}</a></li>{% endfor %}
+        </ul>
+      </nav>
+    {% endif %}
+    <div class="publication-body" data-enhanced-markdown>{{ article.html }}</div>
+  {% endblock %}
+  {% if publication.section == "project" %}
+    {% include "publications/project_details.html" %}
+  {% endif %}
+  {% block publication_tags %}
+    {% if publication.tags.exists %}{% include "publications/tags.html" %}{% endif %}
+  {% endblock %}
+</article>
+{% endwith %}
+{% endblock %}

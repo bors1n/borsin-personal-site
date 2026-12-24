@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Резюме • Александр Борсин{% endblock %}
+{% block head %}<link rel="stylesheet" href="{% static 'site/profile.css' %}">{% endblock %}
+
+{% block content %}
+<article class="profile-page cv-page">
+  <h1>Резюме</h1>
+  <p class="cv-sample">Демонстрационное резюме</p>
+  <p>Александр Борсин, аналитик данных из Владивостока.</p>
+  <p><a class="more" href="/cv/download/">Скачать PDF ↓</a></p>
+  <section>
+    <h2>Опыт</h2>
+    <p>Бизнес-анализ в товародвижении. Исследую запасы и ассортимент, проверяю допущения и сравниваю сценарии.</p>
+  </section>
+  <section>
+    <h2>Навыки</h2>
+    <p>Анализ данных, визуализация, построение прогнозов, проверка гипотез.</p>
+  </section>
+  <section>
+    <h2>Образование</h2>
+    <p>Раздел для утверждённых сведений об образовании.</p>
+  </section>
+  <section>
+    <h2>Проекты</h2>
+    <p>HybridLog — дневник для тех, кто совмещает бег и силовые тренировки. <a href="/projects/">Все проекты</a></p>
+  </section>
+  <section>
+    <h2>Контакты</h2>
+    <p><a href="https://github.com/bors1n">GitHub</a></p>
+  </section>
+</article>
+{% endblock %}

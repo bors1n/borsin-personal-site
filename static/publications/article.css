@@ -1,0 +1,134 @@
+.publication {
+  box-sizing: border-box;
+  width: min(100%, 850px);
+  margin: 0 auto;
+  padding: clamp(18px, 4vw, 56px);
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+
+.publication h1 {
+  font: clamp(24px, 5vw, 44px)/1.08 var(--display, russo-one, sans-serif);
+}
+
+.publication > time + span {
+  margin-inline-start: .7rem;
+}
+
+.publication-toc {
+  border: 1px solid currentColor;
+  box-shadow: 2px 2px currentColor;
+  padding: 1rem 1.25rem;
+  margin-block: 1.5rem;
+  background: white;
+}
+
+.publication-toc h2 {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.publication-toc ul {
+  margin-block: .5rem 0;
+  padding-inline-start: 1.25rem;
+}
+
+.publication-body pre,
+#markdown-result pre,
+.publication-body .math.block,
+#markdown-result .math.block {
+  max-width: 100%;
+  overflow: auto;
+}
+
+.publication-body pre,
+#markdown-result pre {
+  padding: 1rem;
+  border: 1px solid #222;
+  background: #fff;
+  color: #141414;
+  line-height: 1.45;
+}
+
+.publication-body table,
+#markdown-result table {
+  display: block;
+  max-width: 100%;
+  overflow: auto;
+  border-collapse: collapse;
+}
+
+.publication-body th,
+.publication-body td,
+#markdown-result th,
+#markdown-result td {
+  padding: .5rem .75rem;
+  border: 1px solid currentColor;
+}
+
+.publication-body blockquote {
+  margin-inline: 0;
+  padding-inline-start: 1rem;
+  border-inline-start: 2px solid currentColor;
+}
+
+.publication-body img,
+.publication-diagram svg {
+  max-width: 100%;
+  height: auto;
+}
+
+.publication-diagram {
+  margin: 1rem 0;
+  overflow: auto;
+}
+
+.publication-body .gallery,
+#markdown-result .gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  align-items: start;
+  gap: 1rem;
+  margin-block: 1.5rem;
+}
+
+.gallery figure {
+  min-width: 0;
+  margin: 0;
+  border: 1px solid currentColor;
+  box-shadow: 2px 2px currentColor;
+}
+
+.gallery figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.gallery figcaption {
+  padding: .5rem .75rem;
+  overflow-wrap: anywhere;
+}
+
+.publication-body pre .k, #markdown-result pre .k,
+.publication-body pre .kn, #markdown-result pre .kn {
+  color: #19516c;
+  font-weight: bold;
+}
+
+.publication-body pre .s, #markdown-result pre .s,
+.publication-body pre .s1, #markdown-result pre .s1,
+.publication-body pre .s2, #markdown-result pre .s2 {
+  color: #8d2b63;
+}
+
+.publication-body pre .c1, #markdown-result pre .c1,
+.publication-body pre .c, #markdown-result pre .c {
+  color: #5a625b;
+  font-style: italic;
+}
+
+.publication-body pre .mi, #markdown-result pre .mi,
+.publication-body pre .mf, #markdown-result pre .mf {
+  color: #984104;
+}

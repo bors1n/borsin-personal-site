@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Обо мне • Александр Борсин{% endblock %}
+{% block head %}<link rel="stylesheet" href="{% static 'site/profile.css' %}">{% endblock %}
+
+{% block content %}
+<article class="profile-page">
+  <div class="profile-intro">
+    <div>
+      <h1>Обо мне</h1>
+      <p>Я Александр Борсин, аналитик данных из Владивостока. Изучаю запасы и ассортимент, строю прогнозы и проверяю, как меняются выводы при разных исходных условиях.</p>
+    </div>
+    <div class="profile-mark" aria-hidden="true">АБ<span>✳</span></div>
+  </div>
+  <section>
+    <h2>Профессиональный путь</h2>
+    <ol class="timeline">
+      <li><b>Логистика.</b> Начинал с работы с транспортом.</li>
+      <li><b>Анализ данных.</b> Перешёл к исследованию процессов и принятию решений на основе данных.</li>
+      <li><b>Товародвижение.</b> Изучаю, как товары попадают на полки и где возникают дефицит и излишки.</li>
+    </ol>
+    {% if history %}<p><a href="{{ history.get_absolute_url }}">История смены профессии</a></p>{% endif %}
+  </section>
+  <section>
+    <h2>Что ещё изучаю</h2>
+    <p>Пробую применять искусственный интеллект и машинное обучение в работе и обучении, практикую английский и развиваю собственные проекты.</p>
+  </section>
+  <section>
+    <h2>Работы</h2>
+    {% if projects %}
+      <ul>
+        {% for project in projects %}<li><a href="{{ project.get_absolute_url }}">{{ project.title }}</a></li>{% endfor %}
+      </ul>
+    {% endif %}
+    <p><a href="/projects/">Все проекты</a></p>
+  </section>
+  <section>
+    <h2>Контакты</h2>
+    <p><a href="https://github.com/bors1n">GitHub</a> · <a href="/cv/">Резюме</a></p>
+  </section>
+</article>
+{% endblock %}

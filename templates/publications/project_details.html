@@ -1,0 +1,24 @@
+{% if publication.contribution %}
+  <h2>Личный вклад</h2>
+  {{ publication.contribution|linebreaks }}
+{% endif %}
+{% if publication.technologies or publication.project_status %}
+  <dl>
+    {% if publication.technologies %}
+      <dt>Технологии</dt><dd>{{ publication.technologies }}</dd>
+    {% endif %}
+    {% if publication.project_status %}
+      <dt>Состояние проекта</dt><dd>{{ publication.get_project_status_display }}</dd>
+    {% endif %}
+  </dl>
+{% endif %}
+{% if publication.project_url or publication.github_url %}
+  <ul>
+    {% if publication.project_url %}
+      <li><a href="{% if is_preview %}{{ publication.project_url }}{% else %}{% url 'site_stats:project_exit' slug=publication.slug target='product' %}{% endif %}">Открыть продукт</a></li>
+    {% endif %}
+    {% if publication.github_url %}
+      <li><a href="{% if is_preview %}{{ publication.github_url }}{% else %}{% url 'site_stats:project_exit' slug=publication.slug target='github' %}{% endif %}">Репозиторий</a></li>
+    {% endif %}
+  </ul>
+{% endif %}

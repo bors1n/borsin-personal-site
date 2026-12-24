@@ -1,0 +1,47 @@
+{% load static %}<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Александр Борсин{% endblock %}</title>
+  {% include "partials/seo.html" %}
+  <link rel="stylesheet" href="{% static 'site/fonts/font.css' %}">
+  <link rel="stylesheet" href="{% static 'site/site.css' %}">
+  <link rel="stylesheet" href="{% static 'site/feed.css' %}">
+  <script src="{% static 'site/site.js' %}" defer></script>
+  {% block head %}{% endblock %}
+</head>
+<body class="no-js">
+  <a class="skip-link" href="#content">Перейти к содержанию</a>
+  <div class="window" id="top">
+    <header class="site-header">
+      <div class="toolbar">
+        <a class="tool home-tool" href="/" aria-label="На главную" title="На главную">⌂</a>
+        <button class="tool menu-tool" type="button" aria-label="Разделы" aria-controls="site-nav" aria-expanded="false">☰</button>
+        <a class="mast" href="/about/" aria-label="Александр Борсин, обо мне">БОРСИН<span>.</span></a>
+        <a class="tool" href="/search/" aria-label="Поиск" title="Поиск"><span class="search-icon" aria-hidden="true"></span></a>
+        <a class="tool" href="/cv/" aria-label="Резюме">CV</a>
+        <button class="tool share-tool" type="button" aria-label="Поделиться" title="Поделиться">↗</button>
+      </div>
+      <nav class="site-nav" id="site-nav" aria-label="Разделы">
+        <a href="/"{% if request.path == "/" %} aria-current="page"{% endif %}>Все</a>
+        <a href="/notes/"{% if request.path == "/notes/" %} aria-current="page"{% endif %}>Заметки</a>
+        <a href="/projects/"{% if request.path == "/projects/" %} aria-current="page"{% endif %}>Проекты</a>
+      </nav>
+      <div class="share-panel" hidden>
+        <label for="share-url">Ссылка на страницу</label>
+        <input id="share-url" type="url" readonly>
+      </div>
+      <p class="sr-only share-status" role="status"></p>
+    </header>
+    <main id="content" class="site-main" tabindex="-1">
+      {% block content %}{% endblock %}
+      <footer class="site-footer">
+        <a href="#top" class="back-to-top">↑ Наверх</a>
+        <a href="/about/">Александр Борсин</a>
+        <a href="/">Все материалы</a>
+      </footer>
+    </main>
+  </div>
+</body>
+</html>

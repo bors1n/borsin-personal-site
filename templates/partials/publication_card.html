@@ -1,0 +1,16 @@
+{% with entry=card.publication %}
+<a class="card publication-card tile-{{ card.size }}{% if card.featured %} featured-card{% endif %}"
+   href="{{ entry.get_absolute_url }}">
+  {% with image=entry.cover %}
+    {% if image %}
+    <span class="pic">
+      <img src="{{ image.get_absolute_url }}" srcset="{{ image.srcset }}"
+           sizes="(max-width: 720px) 90vw, 50vw" alt="{{ image.alt }}" loading="lazy" decoding="async">
+    </span>
+    {% else %}
+    <span class="pic card-title" aria-hidden="true">{{ entry.title }}</span>
+    {% endif %}
+  {% endwith %}
+  <span class="caption"><span>{{ entry.title }}</span><em>{{ entry.get_section_display }}</em></span>
+</a>
+{% endwith %}

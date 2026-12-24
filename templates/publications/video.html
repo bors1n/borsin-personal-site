@@ -1,0 +1,17 @@
+{% load publication_video %}
+{% with video=publication.video_url|video_embed %}
+  {% if video %}
+    <figure class="publication-video">
+      <iframe
+        class="video-player{% if video.portrait %} video-player--portrait{% endif %}"
+        src="{{ video.player_url }}"
+        title="{{ publication.title }} · {{ video.provider }}"
+        loading="lazy"
+        referrerpolicy="strict-origin-when-cross-origin"
+        allow="encrypted-media; picture-in-picture"
+        allowfullscreen
+      ></iframe>
+      <figcaption><a href="{{ video.original_url }}">Смотреть на {{ video.provider }} ↗</a></figcaption>
+    </figure>
+  {% endif %}
+{% endwith %}

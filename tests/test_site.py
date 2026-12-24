@@ -1,9 +1,9 @@
 from django.contrib.auth.models import User
-from django.test import SimpleTestCase, TestCase
+from django.test import TestCase
 from django.urls import reverse
 
 
-class HomePageTests(SimpleTestCase):
+class HomePageTests(TestCase):
     def test_guest_can_open_russian_home_page(self) -> None:
         response = self.client.get("/")
 

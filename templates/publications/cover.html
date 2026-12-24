@@ -1,0 +1,7 @@
+{% with image=publication.cover %}
+  {% if image %}
+  <img class="article-cover" src="{{ image.get_absolute_url }}"
+       srcset="{{ image.srcset }}"
+       sizes="(max-width: 720px) 90vw, 720px" alt="{{ image.alt }}">
+  {% endif %}
+{% endwith %}

@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+
+{% block title %}{{ heading }} — БОРСИН.{% endblock %}
+
+{% block content %}
+<header class="feed-heading">
+  <h1>{{ heading }}</h1>
+  {% if search %}
+    <form class="search-form" method="get" action="{% url 'catalog:search' %}">
+      <label for="query">По заголовкам и тексту публикаций</label>
+      <div>
+        <input id="query" type="search" name="q" value="{{ query }}" maxlength="200">
+        <button class="more" type="submit">Найти</button>
+      </div>
+    </form>
+  {% endif %}
+</header>
+
+{% if cards %}
+  <div class="grid filtered">
+    {% for card in cards %}
+      {% include "partials/publication_card.html" %}
+    {% endfor %}
+  </div>
+{% elif search and query %}
+  <p class="feed-empty">По запросу «{{ query }}» ничего не найдено. <a href="{% url 'catalog:search' %}">Сбросить поиск</a>.</p>
+{% elif search %}
+  <p class="feed-empty">Введите слово или фразу.</p>
+{% else %}
+  <p class="feed-empty">Здесь пока нет публикаций.</p>
+{% endif %}
+{% endblock %}

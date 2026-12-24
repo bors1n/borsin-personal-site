@@ -1,0 +1,7 @@
+{% if publication.tags.exists %}
+<ul class="article-tags" aria-label="Теги">
+  {% for tag in publication.tags.all %}
+    <li><a href="{% url 'catalog:tag' tag.slug %}">{{ tag.name }}</a></li>
+  {% endfor %}
+</ul>
+{% endif %}

@@ -1,0 +1,25 @@
+.markdown-editor-layout {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 350px), 1fr));
+  gap: 1rem;
+}
+
+.markdown-editor-layout textarea {
+  box-sizing: border-box;
+  width: 100%;
+}
+
+#markdown-editor {
+  min-width: 0;
+  padding: 1rem;
+  border: 1px solid var(--border-color);
+}
+
+#markdown-result {
+  overflow: auto;
+  overflow-wrap: anywhere;
+}
+
+#markdown-result img {
+  max-width: 100%;
+}

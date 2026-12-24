@@ -1,0 +1,27 @@
+# Include only runtime source and dependency manifests.
+**
+!Dockerfile
+!requirements.txt
+!requirements-deploy.txt
+!manage.py
+!config/
+!config/**
+!pages/
+!pages/**
+!publication_media/
+!publication_media/**
+!publications/
+!publications/**
+!maintenance/
+!maintenance/**
+!site_stats/
+!site_stats/**
+!templates/
+!templates/**
+!static/
+!static/**
+**/__pycache__/
+**/*.py[cod]
+**/.env*
+**/*.sqlite3*
+**/source.*

@@ -1,0 +1,35 @@
+name: borsin-personal-site
+
+services:
+  web:
+    build: .
+    image: ${SITE_IMAGE:-borsin-personal-site:local}
+    environment:
+      DJANGO_SETTINGS_MODULE: config.container
+      DJANGO_SECRET_KEY: ${DJANGO_SECRET_KEY:?Set DJANGO_SECRET_KEY}
+      DJANGO_ALLOWED_HOSTS: ${DJANGO_ALLOWED_HOSTS:-127.0.0.1,localhost}
+      DJANGO_HTTPS: ${DJANGO_HTTPS:-0}
+      DJANGO_DEMO_CONTENT: ${DJANGO_DEMO_CONTENT:-0}
+      DJANGO_SITE_URL: ${DJANGO_SITE_URL:-}
+      DJANGO_INDEXABLE: ${DJANGO_INDEXABLE:-0}
+      DJANGO_DB_PATH: /var/lib/borsin-site/db.sqlite3
+      DJANGO_MEDIA_ROOT: /var/lib/borsin-site/media
+      DJANGO_BACKUP_ROOT: /var/lib/borsin-site/backups
+    ports:
+      - "127.0.0.1:${SITE_PORT:-8080}:8000"
+    volumes:
+      - site-data:/var/lib/borsin-site
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - 'from urllib.request import Request, urlopen; urlopen(Request("http://127.0.0.1:8000/", headers={"X-Forwarded-Proto": "https"}), timeout=3).close()'
+      interval: 5s
+      timeout: 4s
+      retries: 12
+      start_period: 15s
+    restart: unless-stopped
+
+volumes:
+  site-data:

@@ -1,0 +1,13 @@
+{% extends "admin/publications/editor.html" %}
+
+{% block object-tools-items %}
+  {% if preview_url %}
+    <li><a href="{{ preview_url }}">Предпросмотр</a></li>
+  {% endif %}
+  {{ block.super }}
+{% endblock %}
+
+{% block after_field_sets %}
+  {{ block.super }}
+  {% if image_upload_url %}{% include "admin/publications/image_upload.html" %}{% endif %}
+{% endblock %}

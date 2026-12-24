@@ -1,1 +1,5 @@
 Django==5.2.20
+markdown-it-py==4.4.0
+mdit-py-plugins==0.8.0
+Pillow==13.0.0
+Pygments==2.21.1

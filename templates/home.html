@@ -1,14 +1,22 @@
-<!doctype html>
-<html lang="ru">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Александр Борсин</title>
-</head>
-<body>
-  <main>
-    <h1>Александр Борсин</h1>
-    <p>Аналитик данных. Пишу об аналитике, ИИ и собственных проектах.</p>
-  </main>
-</body>
-</html>
+{% extends "base.html" %}
+
+{% block title %}Александр Борсин • Работы и заметки{% endblock %}
+
+{% block content %}
+<div class="grid home-grid">
+  <section class="intro">
+    <h1>Я Александр Борсин, аналитик данных. Изучаю, как товары попадают на полки и почему иногда их там нет.</h1>
+    <a class="more" href="/about/">Обо мне ⟶</a>
+  </section>
+  {% block home_cards %}
+    {% if featured %}
+      {% include "partials/publication_card.html" with card=featured %}
+    {% endif %}
+    {% for card in cards %}
+      {% include "partials/publication_card.html" %}
+    {% empty %}
+      {% if demo_content and not featured %}{% include "partials/demo_cards.html" %}{% endif %}
+    {% endfor %}
+  {% endblock %}
+</div>
+{% endblock %}
